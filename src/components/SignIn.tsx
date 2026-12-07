@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
+import DemoSignIn from "./DemoSignIn";
 import { SessionProvider, signIn, signOut, useSession } from "next-auth/react";
 
 type Availability = "checking" | "ready" | "disabled" | "unreachable";
@@ -12,7 +13,6 @@ const signInCopy = {
     title: "Sign in",
     description: "You can browse all resources without an account.",
     checking: "Checking sign-in availability…",
-    disabled: "Google sign-in hasn’t been enabled yet.",
     unreachable: "Sign-in is temporarily unavailable. You can still browse resources.",
     session: "Checking your session…",
     signedIn: "You’re signed in.",
@@ -24,7 +24,6 @@ const signInCopy = {
     title: "Hyni në llogari",
     description: "Mund t’i shfletoni të gjitha burimet pa pasur një llogari.",
     checking: "Po kontrollojmë nëse mund të hyni në llogari…",
-    disabled: "Hyrja me Google nuk është aktivizuar ende.",
     unreachable: "Për momentin nuk mund të hyni në llogari. Mund të vazhdoni t’i shfletoni burimet.",
     session: "Po kontrollojmë sesionin tuaj…",
     signedIn: "Keni hyrë në llogari.",
@@ -36,7 +35,6 @@ const signInCopy = {
     title: "Iniciar sesión",
     description: "Puedes consultar todos los recursos sin una cuenta.",
     checking: "Comprobando si puedes iniciar sesión…",
-    disabled: "El inicio de sesión con Google aún no está habilitado.",
     unreachable: "El inicio de sesión no está disponible en este momento. Puedes seguir consultando los recursos.",
     session: "Comprobando tu sesión…",
     signedIn: "Has iniciado sesión.",
@@ -105,12 +103,13 @@ export default function SignIn({ locale = "en" }: { locale?: SignInLocale }) {
     return () => controller.abort();
   }, []);
 
+  if (availability === "disabled") return <DemoSignIn locale={locale} />;
+
   return (
     <section className="sign-in" id="sign-in" aria-labelledby={title}>
       <h2 id={title}>{copy.title}</h2>
       <p>{copy.description}</p>
       {availability === "checking" && <p role="status">{copy.checking}</p>}
-      {availability === "disabled" && <p role="status">{copy.disabled}</p>}
       {availability === "unreachable" && <p role="status">{copy.unreachable}</p>}
       {availability === "ready" && (
         <SessionProvider refetchOnWindowFocus>

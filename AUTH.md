@@ -20,3 +20,5 @@ The public directory works without an account. The sign-in box uses Google OAuth
 Static-only hosts cannot run the auth route. With the Next.js server running but credentials absent, the resource directory still works and the sign-in box displays its disabled state.
 
 References: [NextAuth.js deployment](https://next-auth.js.org/deployment) and [Google provider setup](https://next-auth.js.org/providers/google).
+
+Without OAuth credentials, the site displays a clearly labeled local demo form. The public sample is username `demo`, password `accesslink-demo`. The demo does not send or store input or create an account, and its visual session ends on reload.
