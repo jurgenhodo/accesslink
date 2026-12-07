@@ -112,18 +112,7 @@ input, select { border: 1px solid var(--line); border-radius: .5rem; padding: .5
 }
 .resource-icon svg { width: 1.33rem; height: 1.33rem; }
 
-/* The demo is presentation only; no fields are submitted to a server. */
-.demo-example {
-  display: flex; gap: .4rem 1.2rem; flex-wrap: wrap;
-  margin: .7rem 0 .95rem; padding: .55rem .65rem;
-  border: 1px solid var(--line); border-radius: .6rem; background: var(--hero);
-}
-.demo-example dt { color: var(--muted); font-size: .87rem; font-weight: 700; }
-.demo-example dd { margin: 0; }
-.demo-form { display: grid; gap: .35rem; }
-.demo-form label { font-weight: 650; }
-.demo-form label:not(:first-child) { margin-top: .35rem; }
-.demo-form input { width: 100%; }
-.demo-form input[aria-invalid=true] { border-color: var(--focus); }
-.demo-form button { justify-self: start; margin-top: .45rem; }
-.demo-form [role=alert] { margin: .2rem 0 0; font-weight: 650; }
+.sign-in-fields { display: grid; gap: .35rem; margin-top: .8rem; }
+.sign-in-fields label { font-weight: 650; }
+.sign-in-fields label:not(:first-child) { margin-top: .35rem; }
+.sign-in-fields input { width: 100%; cursor: not-allowed; opacity: 1; background: var(--bg); }
