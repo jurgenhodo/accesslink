@@ -20,7 +20,7 @@ export const categoryNames: Record<Locale, Record<Category, string>> = {
 };
 type Copy = {
   skip: string; navigation: string; resources: string; start: string; signin: string; language: string;
-  theme: string; system: string; light: string; dark: string; eyebrow: string; title: string; intro: string;
+  theme: string; light: string; dark: string; eyebrow: string; title: string; intro: string;
   browse: string; directory: string; search: string; placeholder: string; category: string;
   all: string; noResults: string; clear: string; citywide: string; online: string;
   source: string; sourceFor: string; localizedSource: string; startTitle: string; startIntro: string; call311: string;
@@ -29,7 +29,7 @@ type Copy = {
 export const copy: Record<Locale, Copy> = {
   en: {
     skip: 'Skip to content', navigation: 'Main navigation', resources: 'Resources', start: 'Get started',
-    signin: 'Sign in', language: 'Language', theme: 'Theme', system: 'System', light: 'Light', dark: 'Dark',
+    signin: 'Sign in', language: 'Language', theme: 'Theme', light: 'Light', dark: 'Dark',
     eyebrow: 'New York City resource guide', title: 'Find help in New York City',
     intro: 'Find help with jobs, health care, legal services, English classes, and more. No account required.',
     browse: 'Browse resources', directory: 'Resource directory', search: 'Search resources',
@@ -44,7 +44,7 @@ export const copy: Record<Locale, Copy> = {
   },
   sq: {
     skip: 'Kalo te përmbajtja', navigation: 'Navigimi kryesor', resources: 'Burimet', start: 'Si të filloni',
-    signin: 'Hyni', language: 'Gjuha', theme: 'Pamja', system: 'Sipas sistemit', light: 'E çelët', dark: 'E errët',
+    signin: 'Hyni', language: 'Gjuha', theme: 'Pamja', light: 'E çelët', dark: 'E errët',
     eyebrow: 'Udhëzues për shërbimet në Nju Jork', title: 'Gjeni ndihmë në qytetin e Nju Jorkut',
     intro: 'Gjeni ndihmë për punësim, kujdes shëndetësor, shërbime juridike, kurse anglishteje dhe më shumë. Nuk ju duhet llogari.',
     browse: 'Shfletoni burimet', directory: 'Lista e burimeve', search: 'Kërkoni burime',
@@ -60,7 +60,7 @@ export const copy: Record<Locale, Copy> = {
   },
   es: {
     skip: 'Ir al contenido', navigation: 'Navegación principal', resources: 'Recursos', start: 'Por dónde empezar',
-    signin: 'Iniciar sesión', language: 'Idioma', theme: 'Tema', system: 'Sistema', light: 'Claro', dark: 'Oscuro',
+    signin: 'Iniciar sesión', language: 'Idioma', theme: 'Tema', light: 'Claro', dark: 'Oscuro',
     eyebrow: 'Guía de recursos de la ciudad de Nueva York', title: 'Encuentra ayuda en la ciudad de Nueva York',
     intro: 'Encuentra ayuda con empleo, atención médica, servicios legales, clases de inglés y más. No necesitas una cuenta.',
     browse: 'Explorar recursos', directory: 'Directorio de recursos', search: 'Buscar recursos',

@@ -6,14 +6,14 @@ import { categoryNames, copy, languageNames } from '../lib/copy';
 import SignIn from '../components/SignIn';
 import VoiceControls from '../components/VoiceControls';
 
-type Theme = 'system' | 'light' | 'dark';
+type Theme = 'light' | 'dark';
 const languages = ['en', 'sq', 'es'] as const;
 const normalize = (value: string) =>
   value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
 
 function readTheme(): Theme {
   const theme = document.documentElement.dataset.theme;
-  return theme === 'dark' || theme === 'light' ? theme : 'system';
+  return theme === 'dark' ? 'dark' : 'light';
 }
 function subscribeTheme(listener: () => void) {
   window.addEventListener('accesslink-theme-change', listener);
@@ -59,7 +59,7 @@ function accessLinkIcon() {
 export default function Home() {
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState<Category | 'All'>('All');
-  const theme = useSyncExternalStore(subscribeTheme, readTheme, (): Theme => 'system');
+  const theme = useSyncExternalStore(subscribeTheme, readTheme, (): Theme => 'light');
   const locale = useSyncExternalStore(subscribeLanguage, readLanguage, (): Locale => 'en');
   useEffect(() => { document.documentElement.lang = locale; }, [locale]);
   const t = copy[locale];
@@ -93,7 +93,7 @@ export default function Home() {
           </nav>
           <label className="header-preference theme">{t.theme}
             <select value={theme} onChange={(event) => changeTheme(event.target.value as Theme)}>
-              <option value="system">{t.system}</option><option value="light">{t.light}</option><option value="dark">{t.dark}</option>
+              <option value="light">{t.light}</option><option value="dark">{t.dark}</option>
             </select>
           </label>
         </div>
