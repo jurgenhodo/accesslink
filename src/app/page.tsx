@@ -3,6 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { categories, resources, type Category, type Locale } from '../data/resources';
 import { categoryNames, copy, languageNames } from '../lib/copy';
+import { CitySkyline, ResourceIcon } from '../components/Illustrations';
 import SignIn from '../components/SignIn';
 import VoiceControls from '../components/VoiceControls';
 
@@ -104,6 +105,7 @@ export default function Home() {
           <h1 id="page-title">{t.title}</h1>
           <p>{t.intro}</p>
           <a href="#resources" className="primary">{t.browse}</a>
+          <CitySkyline />
         </section>
         <section id="resources" aria-labelledby="results-heading" className="directory">
           <h2 id="results-heading">{t.directory}</h2>
@@ -124,7 +126,7 @@ export default function Home() {
             if (!matches.length) return null;
             const id = 'category-' + index;
             return <section className="resource-section" key={item} aria-labelledby={id}>
-              <h3 id={id}>{categoryLabels[item]}</h3>
+              <h3 id={id} className="resource-heading"><ResourceIcon category={item} /><span>{categoryLabels[item]}</span></h3>
               <div className="cards">{matches.map((resource) => <article className="card" key={resource.id}>
                 <p className="meta">{resource.borough === 'citywide' ? t.citywide : t.online}</p>
                 <h4>{resource.name[locale]}</h4>
