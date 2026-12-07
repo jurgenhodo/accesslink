@@ -81,3 +81,24 @@ input, select { border: 1px solid var(--line); border-radius: .5rem; padding: .5
   .filters, .cards, .bottom-grid { grid-template-columns: 1fr; }
   .header-inner nav { order: 3; width: 100%; }
 }
+
+/* Keep branding and the language picker visible on the first row. */
+.header-inner { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; }
+.header-inner nav { order: initial; width: auto; justify-content: flex-end; }
+.brand { display: inline-flex; align-items: center; gap: .5rem; }
+.brand-icon { width: 2.4rem; height: 2.4rem; flex: 0 0 auto; color: var(--accent); }
+.header-preference { display: flex; align-items: center; gap: .45rem; font-size: .95rem; font-weight: 650; }
+.header-preference select { max-width: 100%; }
+.help-actions { display: flex; flex-wrap: wrap; gap: .45rem 1rem; font-weight: 700; }
+@media (max-width: 52rem) {
+  .header-inner { grid-template-columns: minmax(0, 1fr) auto; column-gap: .6rem; }
+  .header-inner nav { justify-content: flex-start; gap: .35rem .65rem; }
+  .header-preference { gap: .3rem; }
+}
+@media (max-width: 26rem) {
+  .header-inner nav { grid-column: 1 / -1; order: 4; }
+  .header-inner .theme { grid-column: 1 / -1; }
+  .header-inner .language { align-items: flex-start; flex-direction: column; }
+}
+.resource-links { display: grid; justify-items: start; gap: .2rem; }
+.resource-links a + a { font-size: .93rem; }
